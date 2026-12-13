@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "printsplitter": {
+      "command": "C:\\Program Files\\PrintSplitter\\PrintSplitter.Mcp.exe"
+    }
+  }
+}

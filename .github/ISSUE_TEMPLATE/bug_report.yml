@@ -1,0 +1,61 @@
+name: Bug Report
+description: Report a defect in PrintSplitter (Windows app, parallel array scheduling, or local MCP bridge)
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue! **Do not attach confidential PDFs, license keys, or private emails.**
+  - type: input
+    id: version
+    attributes:
+      label: PrintSplitter Version
+      description: Found in Settings or About (e.g. 1.4.0)
+      placeholder: "1.4.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Windows Version
+      options:
+        - Windows 11 (x64)
+        - Windows 10 22H2 (x64)
+        - Windows Server (please specify below)
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Component / Area
+      options:
+        - Multi-printer splitting & scheduling
+        - Offline failover / UNKNOWN resolution
+        - Local MCP bridge (PrintSplitter.Mcp.exe)
+        - Printer capability / PrintTicket check
+        - Installer (EXE / MSI / WinGet)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Launch PrintSplitter in Simulation Mode...
+        2. Import...
+        3. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs. Actual Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Printer Models / MCP Client (if applicable)
+      placeholder: "e.g., Brother DCP-T536DW + HP LaserJet Pro M404dn; or Claude Desktop 0.x"

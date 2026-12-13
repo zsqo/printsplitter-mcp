@@ -1,0 +1,28 @@
+name: Feature Request
+description: Suggest an enhancement for multi-printer scheduling, MCP tools, or enterprise deployment
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What workflow problem are you trying to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / Desired Behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Target Area
+      options:
+        - Print splitting / scheduling
+        - MCP tools / resources / prompts
+        - Enterprise MSI / WinGet / Admin
+        - UI / Pickup & reconciliation
+    validations:
+      required: true

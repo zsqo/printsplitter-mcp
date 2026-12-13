@@ -1,0 +1,50 @@
+name: Printer Model Request
+description: Request adding or updating a printer model, driver alias, or output-face orientation in the 390+ model catalog
+title: "[Printer Model]: "
+labels: ["printer-catalog"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help us expand PrintSplitter's signed printer model catalog (`printer-models.json`)!
+  - type: input
+    id: brand_model
+    attributes:
+      label: Brand & Exact Printer Model
+      placeholder: "e.g., Brother HL-L2375DW / HP LaserJet MFP M428fdw"
+    validations:
+      required: true
+  - type: input
+    id: driver_name
+    attributes:
+      label: Windows Driver Name (from Printer Properties -> Advanced -> Driver)
+      placeholder: "e.g., Brother Laser Type1 Class Driver"
+    validations:
+      required: false
+  - type: dropdown
+    id: technology
+    attributes:
+      label: Print Technology
+      options:
+        - Laser (Mono)
+        - Laser (Color)
+        - Inkjet / Ink Tank
+        - LED
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: output_face
+    attributes:
+      label: Paper Output Face Orientation
+      options:
+        - Face-down (printed side down in output tray)
+        - Face-up (printed side up in output tray)
+        - Unknown / Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Duplex / Paper Size / Compatibility Notes
+      placeholder: "e.g., Supports A4 auto-duplex, USB + LAN connection."

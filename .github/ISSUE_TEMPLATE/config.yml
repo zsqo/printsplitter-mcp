@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: PrintSplitter MCP Setup Guide
+    url: https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch
+    about: Step-by-step setup for Claude Desktop, Cursor, and Antigravity
+  - name: Security Vulnerability Reporting
+    url: https://github.com/zsqo/printsplitter-mcp/security/policy
+    about: Please email support@printsplitter.com for security issues instead of opening a public issue
+  - name: Order, License & Commercial Support
+    url: https://printsplitter.com/en/account.html?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch
+    about: Manage bound Windows PC licenses or contact support@printsplitter.com

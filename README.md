@@ -1,0 +1,181 @@
+# PrintSplitter & Native Local MCP (`zsqo/printsplitter-mcp`)
+
+[![Windows x64](https://img.shields.io/badge/Windows-10%2022H2%2B%20%7C%2011%20(x64)-0078D4?logo=windows)](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)
+[![Version](https://img.shields.io/badge/Release-v1.4.0-10B981)](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)
+[![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20%7C%20stdio-6366F1)](https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)
+[![Certum Signed](https://img.shields.io/badge/Code%20Signing-Certum%20Authenticode%20%2B%20RFC3161-2563EB)](#verify-installer-checksums--signatures)
+
+> **Public companion repository for [PrintSplitter v1.4.0](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)** — a 100% local Windows x64 multi-printer parallel scheduler with an embedded, security-hardened `stdio` Model Context Protocol (MCP) server (`PrintSplitter.Mcp.exe`).
+>
+> *This repository distributes public documentation, MCP client configurations (`Claude Desktop`, `Cursor`, `Antigravity`), SHA-256 checksums, security policies, and community issue templates. The PrintSplitter desktop application itself is proprietary commercial software (free forever in Zero-Paper Simulation Mode).*
+
+---
+
+## Why PrintSplitter Exists
+
+Standard Windows **Printer Pooling** breaks down in real print rooms, schools, and copy shops:
+
+| Capability | Windows Native Printer Pooling | Single-Printer Batch Tools | **PrintSplitter v1.4.0** |
+| :--- | :--- | :--- | :--- |
+| **Different models / brands in one array** | Requires identical print drivers | One queue at a time | **Cross-model array** guarded by a signed 390-model catalog & PrintTicket pre-flight |
+| **Copy-level integrity** | Interleaves/splits blindly at port level | Single printer only | **Deterministic copy blocks** (25 copies/block default, 150-page soft cap) — intact copy boundaries |
+| **Odd-page duplex safety** | Back-of-last-page bleed into next copy | Manual PDF prep required | **Automatic trailing blank-page padding** on odd-page duplex |
+| **External spooler avoidance & failover** | Static port round-robin | Stops on jam/offline | **Dynamic EMA + external queue avoidance** + automatic offline failover (`3× / 15s` debounce) |
+| **Crash / power-loss anti-reprint guard** | None (risks costly blind reprints) | None | **SQLite WAL audit** + explicit **`UNKNOWN` lock** (human tray inspection required; never auto-reprints) |
+| **AI agent control (MCP)** | None | None | **Native `PrintSplitter.Mcp.exe` (`stdio`)** over `CurrentUserOnly` Named Pipe with mandatory desktop HITL approval |
+| **Zero-paper dry run** | None | None | **Free Simulation Mode by default** — import real PDFs and test parallel routing with zero paper spent |
+
+---
+
+## Live Demos (Zero-Paper Simulation & Local MCP)
+
+> **Media Slots (15s HD GIFs / Interactive 3D Demo)**
+> - **Demo 1 — Multi-Printer Parallel Split & Failover (Simulation Mode)**: `docs/media/demo-parallel-failover.gif` *(placeholder — import a 200-copy PDF → deterministic split across 3 simulated printers → 1 unit goes offline → remaining copy blocks reroute automatically without reordering)*
+> - **Demo 2 — Claude Desktop / Cursor MCP + Desktop HITL Approval**: `docs/media/demo-mcp-hitl.gif` *(placeholder — AI analyzes PDF, previews split, runs zero-paper simulation, then triggers the high-visibility Windows desktop HITL approval dialog)*
+> - **Interactive 3D 1→3 Printer Array & Video Walkthroughs**: [Launch Interactive Demo on printsplitter.com](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch#videos)
+
+---
+
+## Native Local MCP Architecture (`PrintSplitter.Mcp.exe`)
+
+PrintSplitter v1.4.0 ships a lightweight native `.NET 10` stdio bridge (`PrintSplitter.Mcp.exe`) alongside the desktop application (`PrintSplitter.App.exe`):
+
+```text
+AI Client (Claude Desktop / Cursor / Antigravity / Local Agents)
+  <── JSON-RPC 2.0 over stdio (MCP 2025-03-26 & 2024-11-05) ──>
+PrintSplitter.Mcp.exe (Thin console bridge — zero open ports, stderr logs only)
+  <── Length-Prefixed UTF-8 Frames over CurrentUserOnly Windows Named Pipe ──>
+PrintSplitter.App.exe (Single-instance host: Path Guard, License Check, SQLite WAL, HITL Dialog)
+```
+
+### Four Non-Negotiable Security Redlines
+
+1. **Off by Default (Opt-In)**: MCP integration is disabled after installation. Enable it explicitly under **Settings → AI / MCP Integration** (with a separate toggle for whether physical print requests are permitted at all).
+2. **Zero Open Network Ports**: Uses a Windows Named Pipe scoped with `PipeOptions.CurrentUserOnly` (current Windows SID + data-root SHA-256 hash). No TCP or HTTP ports are ever opened.
+3. **Strict Filesystem Path Guard**: Rejects relative paths, UNC paths (`\\...`), device paths (`\\?\`, `\\.\`), symlinks/junctions (`ReparsePoint`), system directories, and application internal/key directories; supports explicit `AllowedDirectories` folder allowlists.
+4. **Mandatory Desktop HITL & No `UNKNOWN` Auto-Reprint**: Physical paper output (`request_physical_print`, `request_reprint`) requires both a valid license and a high-visibility desktop confirmation dialog (no default Enter submit, countdown auto-decline). Jobs in an `UNKNOWN` state are strictly blocked from automatic reprinting.
+
+---
+
+## 14 Tiered MCP Tools, 4 Resources & 2 Prompts
+
+All tools publish standard MCP annotations and stream progress via `_meta.progressToken`.
+
+### L1 — Read & Plan (Read-Only, Zero Side Effects)
+
+| Tool | Description | Guardrails |
+| :--- | :--- | :--- |
+| `list_printers` | List physical or simulated printers with paper, duplex, color, and finishing specs | Read-only · Filters virtual/offline queues |
+| `analyze_documents` | Analyze local PDF, image (PNG/JPEG/BMP/TIFF), or Office preview format, page count, protection, and size | Read-only · Strict Path Guard |
+| `preview_split_plan` | Preview deterministic copy splits, sheet counts, and printer pool distribution | Read-only · Strict Path Guard |
+| `list_batches` | List recent print batches ordered by creation time descending | Read-only · No side effects |
+| `get_batch_status` | Get detailed batch status, child jobs, attempts, and recent SQLite WAL audit events | Read-only · No side effects |
+| `list_templates` | List saved reusable local print task templates | Read-only · No files or license metadata |
+| `export_batch_report` | Export a batch audit and execution report as JSON or CSV | Strict Path Guard · Local export |
+
+### L2 — Freeze & Simulate (Immutable Archive, Zero Paper)
+
+| Tool | Description | Guardrails |
+| :--- | :--- | :--- |
+| `freeze_batch` | Copy source files into immutable storage and freeze a SHA-256 split batch | Zero paper · SHA-256 archive |
+| `simulate_batch` | Execute a frozen batch strictly on simulated printers with live progress | 100% zero paper · `_meta.progressToken` |
+
+### L3 — Controlled Operation (Desktop HITL & Audit Trail)
+
+| Tool | Description | Guardrails |
+| :--- | :--- | :--- |
+| `request_physical_print` | Request physical printing of a frozen batch across your Windows printer array | License check + Desktop HITL dialog |
+| `pause_batch` | Pause an active print batch with an explicit audit reason | SQLite WAL audit log |
+| `cancel_batch` | Cancel pending child jobs in a batch with an audit reason | Audit log · Completed segments intact |
+| `list_attention_items` | List child jobs needing human review (`FailedConfirmed` or `Unknown`) | Read-only · Aids human resolution |
+| `request_reprint` | Request a manual reprint of a confirmed failed job with reason | Blocks `UNKNOWN` + Desktop HITL dialog |
+
+### Resources & Built-In Prompts
+
+- **Resources (`resources/list`, `resources/read`)**:
+  - `printsplitter://status` — App version, simulation mode, MCP state, license summary, batch counts
+  - `printsplitter://printers` — Detected local printers with paper, duplex, color, and finishing capabilities
+  - `printsplitter://templates` — Saved reusable local print configuration templates
+  - `printsplitter://batches/{batchId}` — Full batch snapshot by UUID (template)
+- **Prompts (`prompts/list`, `prompts/get`)**:
+  - `plan_bulk_print` (`filePaths`, `copies`, `printerHint`) — Enforces analyze → preview → freeze → zero-paper simulate flow
+  - `diagnose_print_batch` (`batchId`) — Inspects batch alerts and enforces physical tray checks for `Unknown` jobs
+
+---
+
+## 3-Minute MCP Setup
+
+1. **Download & Install** [PrintSplitter v1.4.0 for Windows x64](https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch) (launches in free zero-paper Simulation Mode by default).
+2. **Enable Local MCP**: Open **PrintSplitter → Settings → AI / MCP Integration**, enable MCP, optionally configure `AllowedDirectories`, and click **Save MCP Settings**.
+3. **Add Client Config**: Use **Copy Client Config JSON** in Settings (or copy one of the templates in [`mcp-configs/`](./mcp-configs/)):
+
+```json
+{
+  "mcpServers": {
+    "printsplitter": {
+      "command": "C:\\Program Files\\PrintSplitter\\PrintSplitter.Mcp.exe"
+    }
+  }
+}
+```
+
+Ready-to-use client templates:
+- **Claude Desktop**: [`mcp-configs/claude-desktop.json`](./mcp-configs/claude-desktop.json) (`%APPDATA%\Claude\claude_desktop_config.json`)
+- **Cursor**: [`mcp-configs/cursor.json`](./mcp-configs/cursor.json) (`.cursor/mcp.json`)
+- **Antigravity**: [`mcp-configs/antigravity.json`](./mcp-configs/antigravity.json) (`mcp_config.json`)
+
+For detailed setup and custom `--data-root` flags, see the [PrintSplitter MCP Setup Guide](https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch).
+
+---
+
+## Official Downloads (`v1.4.0`)
+
+| Artifact | Audience | Direct Signed CDN Download |
+| :--- | :--- | :--- |
+| **Setup EXE** (`PrintSplitter-Setup-1.4.0-win-x64.exe`) | Workstations & standard users | [Download Setup EXE (81.2 MB)](https://dl.printsplitter.com/releases/PrintSplitter-Setup-1.4.0-win-x64.exe) |
+| **MSI Package** (`PrintSplitter-1.4.0-win-x64.msi`) | Enterprise IT (GPO / Intune / SCCM / `msiexec /qn`) | [Download MSI (80.6 MB)](https://dl.printsplitter.com/releases/PrintSplitter-1.4.0-win-x64.msi) |
+| **Official Landing Page** | Features, Pricing & Docs | [printsplitter.com/en/](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch) |
+
+> **WinGet (Pending `microsoft/winget-pkgs` PR)**:
+> ```powershell
+> winget install PrintSplitter.PrintSplitter
+> ```
+
+---
+
+## Verify Installer Checksums & Signatures
+
+Every official release binary is Authenticode-signed (`Certum Code Signing 2021 CA` + `Certum Timestamp 2026` RFC3161). Always verify both SHA-256 hashes (see [`SHA256SUMS.txt`](./SHA256SUMS.txt)) and Authenticode signatures before deployment:
+
+```powershell
+# 1. Verify SHA-256 checksums against SHA256SUMS.txt
+Get-FileHash .\PrintSplitter-Setup-1.4.0-win-x64.exe -Algorithm SHA256
+# Expected: 1D706AEA0CE98D5CCD1A6F9281372BF6520C08A9A5D0040F7727469FE61845FC
+
+Get-FileHash .\PrintSplitter-1.4.0-win-x64.msi -Algorithm SHA256
+# Expected: A264E32DC73352F08586CABB1AA50BE8E7BFF446661978CDCFF3C8837BD272B4
+
+# 2. Verify Authenticode + RFC3161 timestamp signature
+Get-AuthenticodeSignature .\PrintSplitter-Setup-1.4.0-win-x64.exe | Format-List Status, SignerCertificate, TimeStamperCertificate
+Get-AuthenticodeSignature .\PrintSplitter-1.4.0-win-x64.msi | Format-List Status, SignerCertificate, TimeStamperCertificate
+```
+
+Expected certificate thumbprint: `89DD44B945C57C45FDED3FAFA535AFF53FBBF2B4` (`Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL`).
+
+---
+
+## Licensing & Pricing Summary
+
+- **Zero-Paper Simulation Mode**: **$0 forever** — import real PDFs, test splitting, preview print plans, and run MCP `L1`/`L2` simulations with zero paper spent (includes a 14-day controlled device trial).
+- **Pro Workstation License**: **$24 / month** or **$228 / year** ($19/mo) per Windows x64 PC — offline-verifiable P-256 leases for air-gapped print rooms, 14-day money-back guarantee.
+- **Team & Enterprise (MSI)**: Silent `msiexec /qn /norestart` deployment, commercial invoicing, and priority printer model catalog additions.
+
+Full details: [Pricing](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch#pricing) · [Terms](https://printsplitter.com/en/terms.html) · [Privacy Policy](https://printsplitter.com/en/privacy.html) · [Refund Policy](https://printsplitter.com/en/refund.html)
+
+---
+
+## Support, Feedback & Security
+
+- **Bug Reports, Feature Requests & Printer Model Requests**: [Open an Issue](https://github.com/zsqo/printsplitter-mcp/issues/new/choose)
+- **Security Vulnerabilities**: Please follow [`SECURITY.md`](./SECURITY.md) (email `support@printsplitter.com` — do not open public issues for security vulnerabilities).
+- **Customer Portal (Orders & Bound Licenses)**: [printsplitter.com/en/account.html](https://printsplitter.com/en/account.html?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)
