@@ -4,6 +4,7 @@
 [![Version](https://img.shields.io/badge/Release-v1.4.0-10B981)](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20%7C%20stdio-6366F1)](https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)
 [![Certum Signed](https://img.shields.io/badge/Code%20Signing-Certum%20Authenticode%20%2B%20RFC3161-2563EB)](#verify-installer-checksums--signatures)
+[![zsqo/printsplitter-mcp MCP server](https://glama.ai/mcp/servers/zsqo/printsplitter-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zsqo/printsplitter-mcp)
 
 > **Public companion repository for [PrintSplitter v1.4.0](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)** — a 100% local Windows x64 multi-printer parallel scheduler with an embedded, security-hardened `stdio` Model Context Protocol (MCP) server (`PrintSplitter.Mcp.exe`).
 >
@@ -171,6 +172,16 @@ Expected certificate thumbprint: `89DD44B945C57C45FDED3FAFA535AFF53FBBF2B4` (`Is
 - **Team & Enterprise (MSI)**: Silent `msiexec /qn /norestart` deployment, commercial invoicing, and priority printer model catalog additions.
 
 Full details: [Pricing](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch#pricing) · [Terms](https://printsplitter.com/en/terms.html) · [Privacy Policy](https://printsplitter.com/en/privacy.html) · [Refund Policy](https://printsplitter.com/en/refund.html)
+
+---
+
+## Glama MCP Directory
+
+[![zsqo/printsplitter-mcp MCP server](https://glama.ai/mcp/servers/zsqo/printsplitter-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zsqo/printsplitter-mcp)
+
+View the [PrintSplitter MCP server listing on Glama](https://glama.ai/mcp/servers/zsqo/printsplitter-mcp) to:
+- browse the server's 14 tiered L1/L2/L3 tools, resources, prompts, and quality/security score
+- inspect MCP tool schemas online using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
