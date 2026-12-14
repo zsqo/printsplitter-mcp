@@ -11,8 +11,8 @@ body:
     id: version
     attributes:
       label: PrintSplitter Version
-      description: Found in Settings or About (e.g. 1.4.0)
-      placeholder: "1.4.0"
+      description: Found in Settings or About (e.g. 1.5.0)
+      placeholder: "1.5.0"
     validations:
       required: true
   - type: dropdown
@@ -31,6 +31,7 @@ body:
       label: Component / Area
       options:
         - Multi-printer splitting & scheduling
+        - Smart Color/Mono split & Mixed Letter/Legal/A3 tray routing
         - Offline failover / UNKNOWN resolution
         - Local MCP bridge (PrintSplitter.Mcp.exe)
         - Printer capability / PrintTicket check

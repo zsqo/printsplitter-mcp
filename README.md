@@ -1,12 +1,12 @@
 # PrintSplitter & Native Local MCP (`zsqo/printsplitter-mcp`)
 
 [![Windows x64](https://img.shields.io/badge/Windows-10%2022H2%2B%20%7C%2011%20(x64)-0078D4?logo=windows)](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)
-[![Version](https://img.shields.io/badge/Release-v1.4.0-10B981)](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)
+[![Version](https://img.shields.io/badge/Release-v1.5.0-10B981)](https://github.com/zsqo/printsplitter-mcp/releases/tag/v1.5.0)
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20%7C%20stdio-6366F1)](https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)
 [![Certum Signed](https://img.shields.io/badge/Code%20Signing-Certum%20Authenticode%20%2B%20RFC3161-2563EB)](#verify-installer-checksums--signatures)
 [![zsqo/printsplitter-mcp MCP server](https://glama.ai/mcp/servers/zsqo/printsplitter-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zsqo/printsplitter-mcp)
 
-> **Public companion repository for [PrintSplitter v1.4.0](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)** — a 100% local Windows x64 multi-printer parallel scheduler with an embedded, security-hardened `stdio` Model Context Protocol (MCP) server (`PrintSplitter.Mcp.exe`).
+> **Public companion repository for [PrintSplitter v1.5.0](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)** — a 100% local Windows x64 smart print routing & multi-printer parallel scheduler (featuring **Smart Color/Mono Cost-Saver Split**, **Mixed `Letter + Legal` / `A3 + A4` Dual-Tray Auto-Routing**, and an embedded, security-hardened `stdio` Model Context Protocol server `PrintSplitter.Mcp.exe`).
 >
 > *This repository distributes public documentation, MCP client configurations (`Claude Desktop`, `Cursor`, `Antigravity`), SHA-256 checksums, security policies, and community issue templates. The PrintSplitter desktop application itself is proprietary commercial software (free forever in Zero-Paper Simulation Mode).*
 
@@ -16,8 +16,10 @@
 
 Standard Windows **Printer Pooling** breaks down in real print rooms, schools, and copy shops:
 
-| Capability | Windows Native Printer Pooling | Single-Printer Batch Tools | **PrintSplitter v1.4.0** |
+| Capability | Windows Native Printer Pooling | Single-Printer Batch Tools | **PrintSplitter v1.5.0** |
 | :--- | :--- | :--- | :--- |
+| **Smart Color / Mono Cost-Saver Split** | None (bills fake RGB grayscale as color) | Manual page range edits | **72 DPI chroma scan + RGB fake-color correction + `(2k-1, 2k)` duplex sheet alignment** ([Guide](https://printsplitter.com/en/split-color-and-black-white-printing.html?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)) |
+| **Mixed `Letter + Legal` / `A3 + A4` routing** | Clips or jams on mixed paper sizes | Manual tray/printer splitting | **Dual-tray collated direct output (`Tray1/Tray2` PrintSchema) or `Desktop A4 + Hallway A3` split** ([Guide](https://printsplitter.com/en/mixed-page-size-printing.html?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch)) |
 | **Different models / brands in one array** | Requires identical print drivers | One queue at a time | **Cross-model array** guarded by a signed 390-model catalog & PrintTicket pre-flight |
 | **Copy-level integrity** | Interleaves/splits blindly at port level | Single printer only | **Deterministic copy blocks** (25 copies/block default, 150-page soft cap) — intact copy boundaries |
 | **Odd-page duplex safety** | Back-of-last-page bleed into next copy | Manual PDF prep required | **Automatic trailing blank-page padding** on odd-page duplex |
@@ -39,7 +41,7 @@ Standard Windows **Printer Pooling** breaks down in real print rooms, schools, a
 
 ## Native Local MCP Architecture (`PrintSplitter.Mcp.exe`)
 
-PrintSplitter v1.4.0 ships a lightweight native `.NET 10` stdio bridge (`PrintSplitter.Mcp.exe`) alongside the desktop application (`PrintSplitter.App.exe`):
+PrintSplitter v1.5.0 ships a lightweight native `.NET 10` stdio bridge (`PrintSplitter.Mcp.exe`) alongside the desktop application (`PrintSplitter.App.exe`):
 
 ```text
 AI Client (Claude Desktop / Cursor / Antigravity / Local Agents)
@@ -106,7 +108,7 @@ All tools publish standard MCP annotations and stream progress via `_meta.progre
 
 ## 3-Minute MCP Setup
 
-1. **Download & Install** [PrintSplitter v1.4.0 for Windows x64](https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch) (launches in free zero-paper Simulation Mode by default).
+1. **Download & Install** [PrintSplitter v1.5.0 for Windows x64](https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch) (launches in free zero-paper Simulation Mode by default).
 2. **Enable Local MCP**: Open **PrintSplitter → Settings → AI / MCP Integration**, enable MCP, optionally configure `AllowedDirectories`, and click **Save MCP Settings**.
 3. **Add Client Config**: Use **Copy Client Config JSON** in Settings (or copy one of the templates in [`mcp-configs/`](./mcp-configs/)):
 
@@ -129,12 +131,13 @@ For detailed setup and custom `--data-root` flags, see the [PrintSplitter MCP Se
 
 ---
 
-## Official Downloads (`v1.4.0`)
+## Official Downloads (`v1.5.0`)
 
 | Artifact | Audience | Direct Signed CDN Download |
 | :--- | :--- | :--- |
-| **Setup EXE** (`PrintSplitter-Setup-1.4.0-win-x64.exe`) | Workstations & standard users | [Download Setup EXE (81.2 MB)](https://dl.printsplitter.com/releases/PrintSplitter-Setup-1.4.0-win-x64.exe) |
-| **MSI Package** (`PrintSplitter-1.4.0-win-x64.msi`) | Enterprise IT (GPO / Intune / SCCM / `msiexec /qn`) | [Download MSI (80.6 MB)](https://dl.printsplitter.com/releases/PrintSplitter-1.4.0-win-x64.msi) |
+| **Setup EXE** (`PrintSplitter-Setup-1.5.0-win-x64.exe`) | Workstations & standard users | [Download Setup EXE (81.3 MB)](https://dl.printsplitter.com/releases/PrintSplitter-Setup-1.5.0-win-x64.exe) |
+| **MSI Package** (`PrintSplitter-1.5.0-win-x64.msi`) | Enterprise IT (GPO / Intune / SCCM / `msiexec /qn`) | [Download MSI (80.7 MB)](https://dl.printsplitter.com/releases/PrintSplitter-1.5.0-win-x64.msi) |
+| **Release Notes & Checksums** | Changelog & `SHA256SUMS.txt` | [GitHub Release v1.5.0](https://github.com/zsqo/printsplitter-mcp/releases/tag/v1.5.0) |
 | **Official Landing Page** | Features, Pricing & Docs | [printsplitter.com/en/](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v140_mcp_launch) |
 
 > **WinGet (Pending `microsoft/winget-pkgs` PR)**:
@@ -150,15 +153,15 @@ Every official release binary is Authenticode-signed (`Certum Code Signing 2021 
 
 ```powershell
 # 1. Verify SHA-256 checksums against SHA256SUMS.txt
-Get-FileHash .\PrintSplitter-Setup-1.4.0-win-x64.exe -Algorithm SHA256
-# Expected: 1D706AEA0CE98D5CCD1A6F9281372BF6520C08A9A5D0040F7727469FE61845FC
+Get-FileHash .\PrintSplitter-Setup-1.5.0-win-x64.exe -Algorithm SHA256
+# Expected: 38758F27387EF5579927C9F41D8B15036C2EB48B9FF517143CAD70A6D5EF9918
 
-Get-FileHash .\PrintSplitter-1.4.0-win-x64.msi -Algorithm SHA256
-# Expected: A264E32DC73352F08586CABB1AA50BE8E7BFF446661978CDCFF3C8837BD272B4
+Get-FileHash .\PrintSplitter-1.5.0-win-x64.msi -Algorithm SHA256
+# Expected: 181C6169A519F04DF817FD5218299315B86A60375E7DAA428575B5D7C4BFF5FD
 
 # 2. Verify Authenticode + RFC3161 timestamp signature
-Get-AuthenticodeSignature .\PrintSplitter-Setup-1.4.0-win-x64.exe | Format-List Status, SignerCertificate, TimeStamperCertificate
-Get-AuthenticodeSignature .\PrintSplitter-1.4.0-win-x64.msi | Format-List Status, SignerCertificate, TimeStamperCertificate
+Get-AuthenticodeSignature .\PrintSplitter-Setup-1.5.0-win-x64.exe | Format-List Status, SignerCertificate, TimeStamperCertificate
+Get-AuthenticodeSignature .\PrintSplitter-1.5.0-win-x64.msi | Format-List Status, SignerCertificate, TimeStamperCertificate
 ```
 
 Expected certificate thumbprint: `89DD44B945C57C45FDED3FAFA535AFF53FBBF2B4` (`Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL`).
