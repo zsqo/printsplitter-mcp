@@ -32,12 +32,26 @@ Standard Windows **Printer Pooling** and legacy single-printer hot-folder tools 
 
 ---
 
-## Live Demos (Zero-Paper Simulation & Local MCP)
+## Live Demos (Zero-Paper Simulation, Smart Cost-Saver & Local MCP)
 
-> **Media Slots (15s HD GIFs / Interactive 3D Demo)**
-> - **Demo 1 — Multi-Printer Parallel Split & Failover (Simulation Mode)**: `docs/media/demo-parallel-failover.gif` *(placeholder — import a 200-copy PDF → deterministic split across 3 simulated printers → 1 unit goes offline → remaining copy blocks reroute automatically without reordering)*
-> - **Demo 2 — Claude Desktop / Cursor MCP + Desktop HITL Approval**: `docs/media/demo-mcp-hitl.gif` *(placeholder — AI analyzes PDF, previews split, runs zero-paper simulation, then triggers the high-visibility Windows desktop HITL approval dialog)*
-> - **Interactive 3D 1→3 Printer Array & Video Walkthroughs**: [Launch Interactive Demo on printsplitter.com](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v160_hot_folder#videos)
+All three 12-second walkthroughs run in **100% local zero-paper Simulation Mode** (no cloud upload, no physical paper wasted):
+
+### 1. Multi-Printer Parallel Split & Mid-Job Fault Failover
+*200-copy PDF split deterministically across 3 heterogeneous printers → mid-job `PAPER JAM` locks ambiguous pages as `UNKNOWN` (zero blind reprint) and automatically reroutes remaining blocks to healthy printers.*
+
+![Multi-Printer Parallel Split and Failover Demo](./docs/media/demo-parallel-failover.gif)
+
+### 2. Smart Color/Mono Cost-Saver & 24/7 Hot Folder Unattended Pipeline
+*Drop a PDF into a watched Hot Folder → 72 DPI chroma scan intercepts RGB pseudo-color pages (saving up to 78% color click fees), splits mono vs. true-color segments, and archives to `Completed\yyyy-MM-dd\` with SHA-256 dedup and daily impression circuit breakers.*
+
+![Smart Color Cost-Saver and Hot Folder Pipeline Demo](./docs/media/demo-smart-cost-hotfolder.gif)
+
+### 3. Local Windows MCP (`16 Tools`) + Mandatory Desktop HITL Approval
+*Claude Desktop / Cursor calls `list_printers` (L1) and `preview_split_plan` (L2) over a `CurrentUserOnly` Named Pipe → `request_physical_print` (L3) pops up a high-visibility Windows Desktop HITL confirmation modal before any physical paper moves.*
+
+![Local Windows MCP and Desktop HITL Approval Demo](./docs/media/demo-mcp-hitl.gif)
+
+> **Interactive 3D 1→3 Printer Array & Full 1080p Walkthroughs**: [Launch Interactive Demo on printsplitter.com](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v160_hot_folder#videos)
 
 ---
 
