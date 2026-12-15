@@ -5,6 +5,7 @@
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20%7C%20stdio-6366F1)](https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v160_hot_folder)
 [![Certum Signed](https://img.shields.io/badge/Code%20Signing-Certum%20Authenticode%20%2B%20RFC3161-2563EB)](#verify-installer-checksums--signatures)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.printsplitter%2Fprintsplitter-0EA5E9)](https://registry.modelcontextprotocol.io/v0/servers?search=printsplitter)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/zsqo/printsplitter-mcp)
 [![zsqo/printsplitter-mcp MCP server](https://glama.ai/mcp/servers/zsqo/printsplitter-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zsqo/printsplitter-mcp)
 
 > **Public companion repository for [PrintSplitter v1.6.0](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v160_hot_folder)** — a 100% local Windows x64 smart print routing, **24/7 Hot Folder unattended print pipeline**, & multi-printer parallel scheduler (featuring **Smart Color/Mono Cost-Saver Split**, **Mixed `Letter + Legal` / `A3 + A4` Dual-Tray Auto-Routing**, and an embedded, security-hardened `stdio` Model Context Protocol server `PrintSplitter.Mcp.exe`).
