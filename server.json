@@ -1,24 +1,40 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "io.github.zsqo/printsplitter",
-  "title": "PrintSplitter Local Multi-Printer MCP",
-  "description": "Local Windows x64 stdio MCP bridge for multi-printer splitting, color/mono & Letter/Legal tray routing, zero-paper simulation, and HITL printing.",
-  "websiteUrl": "https://printsplitter.com/en/mcp.html?utm_source=mcp_registry&utm_medium=directory&utm_campaign=v140_mcp_launch",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.printsplitter/printsplitter",
+  "title": "PrintSplitter Local Multi-Printer & Tray Routing MCP",
+  "description": "Local Windows stdio MCP for multi-printer arrays, color/mono & A3/A4 routing, and HITL printing.",
+  "version": "1.5.0",
+  "websiteUrl": "https://printsplitter.com/en/mcp.html?utm_source=mcp_registry&utm_medium=directory&utm_campaign=v150_mcp_registry",
   "repository": {
     "url": "https://github.com/zsqo/printsplitter-mcp",
     "source": "github"
   },
-  "version": "1.5.0",
-  "remotes": [],
-  "packages": [
+  "icons": [
     {
-      "registryType": "winget",
-      "identifier": "PrintSplitter.PrintSplitter",
-      "version": "1.5.0",
-      "transport": {
-        "type": "stdio"
-      },
-      "runtimeHint": "C:\\Program Files\\PrintSplitter\\PrintSplitter.Mcp.exe"
+      "src": "https://printsplitter.com/assets/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "platform": "Windows 10 22H2+ / Windows 11 (x64)",
+      "transport": "stdio (PrintSplitter.Mcp.exe over CurrentUserOnly Windows Named Pipe)",
+      "install": "winget install PrintSplitter.PrintSplitter (or signed EXE/MSI from https://printsplitter.com/en/mcp.html)",
+      "tools_count": 14,
+      "safety_model": "Zero open network ports, L1/L2/L3 tool tiers, free Zero-Paper Simulation Mode, mandatory desktop human-in-the-loop confirmation for physical printing, and SQLite WAL UNKNOWN anti-reprint lock.",
+      "search_keywords": [
+        "windows",
+        "printing",
+        "printer-pooling",
+        "pdf",
+        "color-mono-split",
+        "mixed-page-size",
+        "hardware",
+        "stdio"
+      ]
+    }
+  }
 }
