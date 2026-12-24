@@ -1,14 +1,14 @@
 # PrintSplitter & Native Local MCP (`zsqo/printsplitter-mcp`)
 
-[![Windows x64](https://img.shields.io/badge/Windows-10%2022H2%2B%20%7C%2011%20(x64)-0078D4?logo=windows)](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v170_preview_21fmt)
-[![Version](https://img.shields.io/badge/Release-v1.7.0-10B981)](https://github.com/zsqo/printsplitter-mcp/releases/tag/v1.7.0)
-[![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20%7C%20stdio-6366F1)](https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v170_preview_21fmt)
+[![Windows x64](https://img.shields.io/badge/Windows-10%2022H2%2B%20%7C%2011%20(x64)-0078D4?logo=windows)](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v171_oob_trial)
+[![Version](https://img.shields.io/badge/Release-v1.7.1-10B981)](https://github.com/zsqo/printsplitter-mcp/releases/tag/v1.7.1)
+[![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20%7C%20stdio-6366F1)](https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v171_oob_trial)
 [![Certum Signed](https://img.shields.io/badge/Code%20Signing-Certum%20Authenticode%20%2B%20RFC3161-2563EB)](#verify-installer-checksums--signatures)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.printsplitter%2Fprintsplitter-0EA5E9)](https://registry.modelcontextprotocol.io/v0/servers?search=printsplitter)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/zsqo/printsplitter-mcp)
 [![zsqo/printsplitter-mcp MCP server](https://glama.ai/mcp/servers/zsqo/printsplitter-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zsqo/printsplitter-mcp)
 
-> **Public companion repository for [PrintSplitter v1.7.0](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v170_preview_21fmt)** — a 100% local Windows x64 smart print routing, **WYSIWYG Duplex Preview (21 Formats Direct Print + Ctrl+S Hot-Reload)**, **24/7 Hot Folder unattended print pipeline**, & multi-printer parallel scheduler (featuring **Smart Color/Mono Cost-Saver Split**, **Mixed `Letter + Legal` / `A3 + A4` Dual-Tray Auto-Routing**, and an embedded, security-hardened `stdio` Model Context Protocol server `PrintSplitter.Mcp.exe`).
+> **Public companion repository for [PrintSplitter v1.7.1](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v171_oob_trial)** — a 100% local Windows x64 smart print routing, **WYSIWYG Duplex Preview (21 Formats Direct Print + Ctrl+S Hot-Reload)**, **24/7 Hot Folder unattended print pipeline**, & multi-printer parallel scheduler (featuring **Smart Color/Mono Cost-Saver Split**, **Mixed `Letter + Legal` / `A3 + A4` Dual-Tray Auto-Routing**, and an embedded, security-hardened `stdio` Model Context Protocol server `PrintSplitter.Mcp.exe`).
 >
 > *This repository distributes public documentation, MCP client configurations (`Claude Desktop`, `Cursor`, `Antigravity`), SHA-256 checksums, security policies, and community issue templates. The PrintSplitter desktop application itself is proprietary commercial software (free forever in Zero-Paper Simulation Mode, including 1 free active Simulation Hot Folder).*
 
@@ -18,11 +18,11 @@
 
 Standard Windows **Printer Pooling** and legacy single-printer hot-folder tools break down in real print rooms, law/notary offices, schools, and copy shops:
 
-| Capability | Windows Native Printer Pooling | Legacy Hot-Folder Tools ($499) | **PrintSplitter v1.7.0** |
+| Capability | Windows Native Printer Pooling | Legacy Hot-Folder Tools ($499) | **PrintSplitter v1.7.1** |
 | :--- | :--- | :--- | :--- |
-| **24/7 Hot Folder unattended pipeline** | None | Single-queue folder watcher, no circuit breakers | **File-stability probe + SHA-256 dedup + per-file/daily impression circuit breakers + DPAPI rule seals** ([Comparison](https://printsplitter.com/en/foldermill-alternative.html?utm_source=github_public&utm_medium=readme&utm_campaign=v170_preview_21fmt)) |
-| **Smart Color / Mono Cost-Saver Split** | None (bills fake RGB grayscale as color) | Manual page range rules | **72 DPI chroma scan + RGB fake-color correction + `(2k-1, 2k)` duplex sheet alignment** ([Guide](https://printsplitter.com/en/split-color-and-black-white-printing.html?utm_source=github_public&utm_medium=readme&utm_campaign=v170_preview_21fmt)) |
-| **Mixed `Letter + Legal` / `A3 + A4` routing** | Clips or jams on mixed paper sizes | Manual tray/printer splitting | **Dual-tray collated direct output (`Tray1/Tray2` PrintSchema) or `Desktop A4 + Hallway A3` split** ([Guide](https://printsplitter.com/en/mixed-page-size-printing.html?utm_source=github_public&utm_medium=readme&utm_campaign=v170_preview_21fmt)) |
+| **24/7 Hot Folder unattended pipeline** | None | Single-queue folder watcher, no circuit breakers | **File-stability probe + SHA-256 dedup + per-file/daily impression circuit breakers + DPAPI rule seals** ([Comparison](https://printsplitter.com/en/foldermill-alternative.html?utm_source=github_public&utm_medium=readme&utm_campaign=v171_oob_trial)) |
+| **Smart Color / Mono Cost-Saver Split** | None (bills fake RGB grayscale as color) | Manual page range rules | **72 DPI chroma scan + RGB fake-color correction + `(2k-1, 2k)` duplex sheet alignment** ([Guide](https://printsplitter.com/en/split-color-and-black-white-printing.html?utm_source=github_public&utm_medium=readme&utm_campaign=v171_oob_trial)) |
+| **Mixed `Letter + Legal` / `A3 + A4` routing** | Clips or jams on mixed paper sizes | Manual tray/printer splitting | **Dual-tray collated direct output (`Tray1/Tray2` PrintSchema) or `Desktop A4 + Hallway A3` split** ([Guide](https://printsplitter.com/en/mixed-page-size-printing.html?utm_source=github_public&utm_medium=readme&utm_campaign=v171_oob_trial)) |
 | **Different models / brands in one array** | Requires identical print drivers | One queue at a time | **Cross-model array** guarded by a signed 390-model catalog & PrintTicket pre-flight |
 | **Copy-level integrity** | Interleaves/splits blindly at port level | Single printer only | **Deterministic copy blocks** (25 copies/block default, 150-page soft cap) — intact copy boundaries |
 | **Odd-page duplex safety** | Back-of-last-page bleed into next copy | Manual PDF prep required | **Automatic trailing blank-page padding** on odd-page duplex |
@@ -52,13 +52,13 @@ All three 12-second walkthroughs run in **100% local zero-paper Simulation Mode*
 
 ![Local Windows MCP and Desktop HITL Approval Demo](./docs/media/demo-mcp-hitl.gif)
 
-> **Interactive 3D 1→3 Printer Array & Full 1080p Walkthroughs**: [Launch Interactive Demo on printsplitter.com](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v170_preview_21fmt#videos)
+> **Interactive 3D 1→3 Printer Array & Full 1080p Walkthroughs**: [Launch Interactive Demo on printsplitter.com](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v171_oob_trial#videos)
 
 ---
 
 ## Native Local MCP Architecture (`PrintSplitter.Mcp.exe`)
 
-PrintSplitter v1.7.0 ships a lightweight native `.NET 10` stdio bridge (`PrintSplitter.Mcp.exe`) alongside the desktop application (`PrintSplitter.App.exe`):
+PrintSplitter v1.7.1 ships a lightweight native `.NET 10` stdio bridge (`PrintSplitter.Mcp.exe`) alongside the desktop application (`PrintSplitter.App.exe`):
 
 ```text
 AI Client (Claude Desktop / Cursor / Antigravity / Local Agents)
@@ -128,7 +128,7 @@ All tools publish standard MCP annotations and stream progress via `_meta.progre
 
 ## 3-Minute MCP Setup
 
-1. **Download & Install** [PrintSplitter v1.7.0 for Windows x64](https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v170_preview_21fmt) (launches in free zero-paper Simulation Mode by default).
+1. **Download & Install** [PrintSplitter v1.7.1 for Windows x64](https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v171_oob_trial) (launches in free zero-paper Simulation Mode by default).
 2. **Enable Local MCP**: Open **PrintSplitter → Settings → AI / MCP Integration**, enable MCP, optionally configure `AllowedDirectories`, and click **Save MCP Settings**.
 3. **Add Client Config**: Use **Copy Client Config JSON** in Settings (or copy one of the templates in [`mcp-configs/`](./mcp-configs/)):
 
@@ -147,18 +147,18 @@ Ready-to-use client templates:
 - **Cursor**: [`mcp-configs/cursor.json`](./mcp-configs/cursor.json) (`.cursor/mcp.json`)
 - **Antigravity**: [`mcp-configs/antigravity.json`](./mcp-configs/antigravity.json) (`mcp_config.json`)
 
-For detailed setup and custom `--data-root` flags, see the [PrintSplitter MCP Setup Guide](https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v170_preview_21fmt).
+For detailed setup and custom `--data-root` flags, see the [PrintSplitter MCP Setup Guide](https://printsplitter.com/en/mcp.html?utm_source=github_public&utm_medium=readme&utm_campaign=v171_oob_trial).
 
 ---
 
-## Official Downloads (`v1.7.0`)
+## Official Downloads (`v1.7.1`)
 
 | Artifact | Audience | Direct Signed CDN Download |
 | :--- | :--- | :--- |
-| **Setup EXE** (`PrintSplitter-Setup-1.7.0-win-x64.exe`) | Workstations & standard users | [Download Setup EXE (81.5 MB)](https://dl.printsplitter.com/releases/PrintSplitter-Setup-1.7.0-win-x64.exe) |
-| **MSI Package** (`PrintSplitter-1.7.0-win-x64.msi`) | Enterprise IT (GPO / Intune / SCCM / `msiexec /qn`) | [Download MSI (80.9 MB)](https://dl.printsplitter.com/releases/PrintSplitter-1.7.0-win-x64.msi) |
-| **Release Notes & Checksums** | Changelog & `SHA256SUMS.txt` | [GitHub Release v1.7.0](https://github.com/zsqo/printsplitter-mcp/releases/tag/v1.7.0) |
-| **Official Landing Page** | Features, Pricing & Docs | [printsplitter.com/en/](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v170_preview_21fmt) |
+| **Setup EXE** (`PrintSplitter-Setup-1.7.1-win-x64.exe`) | Workstations & standard users | [Download Setup EXE (81.5 MB)](https://dl.printsplitter.com/releases/PrintSplitter-Setup-1.7.1-win-x64.exe) |
+| **MSI Package** (`PrintSplitter-1.7.1-win-x64.msi`) | Enterprise IT (GPO / Intune / SCCM / `msiexec /qn`) | [Download MSI (80.9 MB)](https://dl.printsplitter.com/releases/PrintSplitter-1.7.1-win-x64.msi) |
+| **Release Notes & Checksums** | Changelog & `SHA256SUMS.txt` | [GitHub Release v1.7.1](https://github.com/zsqo/printsplitter-mcp/releases/tag/v1.7.1) |
+| **Official Landing Page** | Features, Pricing & Docs | [printsplitter.com/en/](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v171_oob_trial) |
 
 > **WinGet (Pending `microsoft/winget-pkgs` PR)**:
 > ```powershell
@@ -173,15 +173,15 @@ Every official release binary is Authenticode-signed (`Certum Code Signing 2021 
 
 ```powershell
 # 1. Verify SHA-256 checksums against SHA256SUMS.txt
-Get-FileHash .\PrintSplitter-Setup-1.7.0-win-x64.exe -Algorithm SHA256
-# Expected: F79E36E3763CE33678B4493AE094B5D762B69092E3F90BC4BBCBAA053DDDDDD9
+Get-FileHash .\PrintSplitter-Setup-1.7.1-win-x64.exe -Algorithm SHA256
+# Expected: 2A1BD1C31DE617375F2543CB38103C19C99B28C5152587B9217A6DB2D3D044FC
 
-Get-FileHash .\PrintSplitter-1.7.0-win-x64.msi -Algorithm SHA256
-# Expected: C67696A3B6952ADDA248DAF093074D4BCAFAA49768026547143A7FF9984BCFB1
+Get-FileHash .\PrintSplitter-1.7.1-win-x64.msi -Algorithm SHA256
+# Expected: 8920D35CC2501AB3E2C43313886DF3BA15864CDEE26FBC14A3678B452D26C3BD
 
 # 2. Verify Authenticode + RFC3161 timestamp signature
-Get-AuthenticodeSignature .\PrintSplitter-Setup-1.7.0-win-x64.exe | Format-List Status, SignerCertificate, TimeStamperCertificate
-Get-AuthenticodeSignature .\PrintSplitter-1.7.0-win-x64.msi | Format-List Status, SignerCertificate, TimeStamperCertificate
+Get-AuthenticodeSignature .\PrintSplitter-Setup-1.7.1-win-x64.exe | Format-List Status, SignerCertificate, TimeStamperCertificate
+Get-AuthenticodeSignature .\PrintSplitter-1.7.1-win-x64.msi | Format-List Status, SignerCertificate, TimeStamperCertificate
 ```
 
 Expected certificate thumbprint: `89DD44B945C57C45FDED3FAFA535AFF53FBBF2B4` (`Issuer: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL`).
@@ -190,11 +190,11 @@ Expected certificate thumbprint: `89DD44B945C57C45FDED3FAFA535AFF53FBBF2B4` (`Is
 
 ## Licensing & Pricing Summary
 
-- **Zero-Paper Simulation Mode**: **$0 forever** — import real PDFs, test splitting, run **1 active Simulation Hot Folder**, preview print plans, and run MCP `L1`/`L2` simulations with zero paper spent (includes a 14-day controlled device trial).
+- **Zero-Paper Simulation Mode**: **$0 forever** — import real PDFs, test splitting, run **1 active Simulation Hot Folder**, preview print plans, and run MCP `L1`/`L2` simulations with zero paper spent (includes 100 watermark-free out-of-the-box physical trial impressions with zero signup; ≤3 copies / ≤40 impressions per batch).
 - **Pro Workstation License**: **$24 / month** or **$228 / year** ($19/mo) per Windows x64 PC — includes **up to 2 active physical/simulation Hot Folder rules**, Smart Color/Mono Cost-Saver Split, Mixed `Letter + Legal` / `A3 + A4` Dual-Tray Routing, offline-verifiable P-256 leases, and a 14-day money-back guarantee.
 - **Team & Enterprise Air-Gap (MSI)**: Up to **32 active Hot Folder rules**, 365-day pure air-gapped licenses, silent `msiexec /qn /norestart` deployment, commercial invoicing, and priority printer model catalog additions.
 
-Full details: [Pricing](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v170_preview_21fmt#pricing) · [FolderMill Comparison](https://printsplitter.com/en/foldermill-alternative.html?utm_source=github_public&utm_medium=readme&utm_campaign=v170_preview_21fmt) · [Terms](https://printsplitter.com/en/terms.html) · [Privacy Policy](https://printsplitter.com/en/privacy.html) · [Refund Policy](https://printsplitter.com/en/refund.html)
+Full details: [Pricing](https://printsplitter.com/en/?utm_source=github_public&utm_medium=readme&utm_campaign=v171_oob_trial#pricing) · [FolderMill Comparison](https://printsplitter.com/en/foldermill-alternative.html?utm_source=github_public&utm_medium=readme&utm_campaign=v171_oob_trial) · [Terms](https://printsplitter.com/en/terms.html) · [Privacy Policy](https://printsplitter.com/en/privacy.html) · [Refund Policy](https://printsplitter.com/en/refund.html)
 
 ---
 
@@ -212,4 +212,4 @@ View the [PrintSplitter MCP server listing on Glama](https://glama.ai/mcp/server
 
 - **Bug Reports, Feature Requests & Printer Model Requests**: [Open an Issue](https://github.com/zsqo/printsplitter-mcp/issues/new/choose)
 - **Security Vulnerabilities**: Please follow [`SECURITY.md`](./SECURITY.md) (email `support@printsplitter.com` — do not open public issues for security vulnerabilities).
-- **Customer Portal (Orders & Bound Licenses)**: [printsplitter.com/en/account.html](https://printsplitter.com/en/account.html?utm_source=github_public&utm_medium=readme&utm_campaign=v170_preview_21fmt)
+- **Customer Portal (Orders & Bound Licenses)**: [printsplitter.com/en/account.html](https://printsplitter.com/en/account.html?utm_source=github_public&utm_medium=readme&utm_campaign=v171_oob_trial)

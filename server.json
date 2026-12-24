@@ -3,8 +3,8 @@
   "name": "com.printsplitter/printsplitter",
   "title": "PrintSplitter Multi-Printer, Hot Folder & Tray Routing MCP",
   "description": "Local Windows stdio MCP for multi-printer arrays, hot folders, color/A3 routing & HITL printing.",
-  "version": "1.7.0",
-  "websiteUrl": "https://printsplitter.com/en/mcp.html?utm_source=mcp_registry&utm_medium=directory&utm_campaign=v170_mcp_registry",
+  "version": "1.7.1",
+  "websiteUrl": "https://printsplitter.com/en/mcp.html?utm_source=mcp_registry&utm_medium=directory&utm_campaign=v171_mcp_registry",
   "repository": {
     "url": "https://github.com/zsqo/printsplitter-mcp",
     "source": "github"
