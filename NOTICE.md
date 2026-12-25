@@ -1,0 +1,4 @@
+# Licensing & Commercial Product Notice
+
+- **Companion Repository (`zsqo/printsplitter-mcp`)**: All documentation, MCP client JSON templates, issue templates, `Dockerfile`, and protocol introspection scripts in this public repository are licensed under the **MIT License** (see [`LICENSE`](./LICENSE)) so developers and MCP ecosystem registries can freely inspect, package, and reuse integration templates.
+- **PrintSplitter Desktop Application (`PrintSplitter.App.exe`, `PrintSplitter.Mcp.exe`, Windows EXE/MSI installers, and bundled native libraries)**: **Proprietary commercial software** (free forever in Zero-Paper Simulation Mode with 100 out-of-the-box physical trial impressions; commercial license or consumable pack required for production physical printing thereafter). See the official [Terms of Service](https://printsplitter.com/en/terms.html) and [Privacy Policy](https://printsplitter.com/en/privacy.html).

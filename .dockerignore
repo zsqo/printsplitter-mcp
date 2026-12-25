@@ -1,0 +1,8 @@
+.git
+.github
+docs/media
+*.gif
+*.png
+*.mp4
+__pycache__
+*.pyc
