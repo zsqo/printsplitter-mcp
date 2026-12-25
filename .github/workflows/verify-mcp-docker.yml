@@ -1,0 +1,59 @@
+name: Verify MCP Docker Build & Introspection
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-mcp-introspection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Dockerfile
+        run: docker build -t printsplitter-mcp:ci .
+
+      - name: Verify non-root container UID (10001)
+        run: |
+          uid="$(docker run --rm --entrypoint id printsplitter-mcp:ci -u)"
+          test "$uid" = "10001"
+
+      - name: Run live MCP JSON-RPC stdio introspection against container
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+
+          reqs = [
+              {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "ci-inspector", "version": "1.0.0"}}},
+              {"jsonrpc": "2.0", "method": "notifications/initialized"},
+              {"jsonrpc": "2.0", "id": 2, "method": "ping"},
+              {"jsonrpc": "2.0", "id": 3, "method": "tools/list"},
+              {"jsonrpc": "2.0", "id": 4, "method": "resources/list"},
+              {"jsonrpc": "2.0", "id": 5, "method": "resources/templates/list"},
+              {"jsonrpc": "2.0", "id": 6, "method": "prompts/list"},
+          ]
+          payload = ("\n".join(json.dumps(r) for r in reqs) + "\n").encode("utf-8")
+          proc = subprocess.run(
+              ["docker", "run", "-i", "--rm", "printsplitter-mcp:ci"],
+              input=payload,
+              capture_output=True,
+              timeout=30,
+          )
+          assert proc.returncode == 0, f"Container exited {proc.returncode}: {proc.stderr.decode()}"
+          assert proc.stderr == b"", f"Unexpected stderr: {proc.stderr.decode()}"
+          resps = [json.loads(line) for line in proc.stdout.decode("utf-8").splitlines() if line.strip()]
+          assert len(resps) == 6, f"Expected 6 responses, got {len(resps)}"
+          assert resps[0]["result"]["serverInfo"] == {"name": "printsplitter", "version": "1.8.0"}
+          assert len(resps[2]["result"]["tools"]) == 16
+          assert len(resps[3]["result"]["resources"]) == 4
+          assert len(resps[4]["result"]["resourceTemplates"]) == 1
+          assert len(resps[5]["result"]["prompts"]) == 2
+          print("CONTAINER_MCP_INTROSPECTION_OK: 16 tools, 4+1 resources, 2 prompts verified inside Linux Docker!")
+          PY
