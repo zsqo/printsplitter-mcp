@@ -1,0 +1,42 @@
+{
+    "version": "1.8.0",
+    "description": "Pool Windows printers into a parallel fault-tolerant array with 24/7 Hot Folder unattended printing, smart color/mono cost-saver split, mixed A3/A4 dual-tray routing, and local MCP server.",
+    "homepage": "https://printsplitter.com/en/?utm_source=scoop&utm_medium=pkg_manager&utm_campaign=v180_scoop",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://printsplitter.com/en/terms.html"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://dl.printsplitter.com/releases/PrintSplitter-1.8.0-win-x64.msi",
+            "hash": "a9e08db645f403d209abdc4d22b93c68b003bdd29c83b6dce86dda69a9dee7cf"
+        }
+    },
+    "extract_dir": "PFiles64\\PrintSplitter",
+    "bin": [
+        [
+            "PrintSplitter.App.exe",
+            "printsplitter"
+        ],
+        [
+            "PrintSplitter.Mcp.exe",
+            "printsplitter-mcp"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "PrintSplitter.App.exe",
+            "PrintSplitter"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/zsqo/printsplitter-mcp"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://dl.printsplitter.com/releases/PrintSplitter-$version-win-x64.msi"
+            }
+        }
+    }
+}
