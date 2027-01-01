@@ -8,7 +8,7 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://dl.printsplitter.com/releases/PrintSplitter-1.8.0-win-x64.msi",
+            "url": "https://github.com/zsqo/printsplitter-mcp/releases/download/v1.8.0/PrintSplitter-1.8.0-win-x64.msi",
             "hash": "a9e08db645f403d209abdc4d22b93c68b003bdd29c83b6dce86dda69a9dee7cf"
         }
     },
@@ -35,7 +35,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://dl.printsplitter.com/releases/PrintSplitter-$version-win-x64.msi"
+                "url": "https://github.com/zsqo/printsplitter-mcp/releases/download/v$version/PrintSplitter-$version-win-x64.msi"
             }
         }
     }
