@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>printsplitter</id>
+    <version>1.8.0</version>
+    <packageSourceUrl>https://github.com/zsqo/printsplitter-mcp/tree/main/chocolatey</packageSourceUrl>
+    <owners>zsqo</owners>
+    <title>PrintSplitter</title>
+    <authors>PrintSplitter</authors>
+    <projectUrl>https://printsplitter.com/en/?utm_source=chocolatey&amp;utm_medium=pkg_manager&amp;utm_campaign=v180_chocolatey</projectUrl>
+    <copyright>Copyright (c) 2026 PrintSplitter</copyright>
+    <licenseUrl>https://printsplitter.com/en/terms.html</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <docsUrl>https://printsplitter.com/en/mcp.html</docsUrl>
+    <bugTrackerUrl>https://github.com/zsqo/printsplitter-mcp/issues</bugTrackerUrl>
+    <tags>printsplitter printer-pooling batch-printing pdf hot-folder dual-tray mcp windows</tags>
+    <summary>Pool Windows printers into a fast parallel array with 24/7 Hot Folder printing, color/mono split, A3/A4 dual-tray routing, and local MCP.</summary>
+    <description>PrintSplitter turns ordinary USB, LAN, and shared Windows printers of any brand or model into a coordinated high-speed parallel printing array and 24/7 unattended hot-folder print pipeline.
+
+### Key Capabilities
+- **Parallel Copy-Block Splitting &amp; Failover**: Splits multi-copy batches into intact, collated copy blocks (default 25 copies per child job) across multiple printers using estimated-completion load balancing, automatic offline failover, and non-reprint protection for uncertain jobs.
+- **24/7 Hot Folder Unattended Pipeline**: Monitors local directories with file-stability probing, SHA-256 duplicate suppression, per-file and daily impression circuit breakers, Windows DPAPI rule seals, `Attention\` quarantine for uncertain jobs, and date-bucketed `Completed\YYYY-MM-DD` retention archiving.
+- **Smart Color/Mono Cost-Saver Split**: Detects true color pages at 72 DPI, corrects RGB fake-color grayscale pages to monochrome, aligns duplex sheets physically, and prints right-edge black-bar placeholder sheets for effortless re-insertion.
+- **Mixed Page Size &amp; Dual-Tray Auto-Routing**: Supports A3/A4 and Letter/Legal 1:1 native scale without undesired shrink-to-fit, single dual-tray copier collated output, and PrintSchema Tray1/Tray2 discovery across 21 document and image formats.
+- **Local stdio MCP Server**: Includes `PrintSplitter.Mcp.exe` with tiered safety controls and desktop human-in-the-loop (HITL) confirmation for Claude Desktop, Cursor, and Antigravity.
+
+### Trial &amp; Licensing Disclosure
+PrintSplitter runs 100% locally on Windows (x64, Windows 10 2004 / Build 19041 or later). Every installation includes an out-of-the-box **100 watermark-free physical impressions trial** with zero signup required and an unrestricted **zero-paper Simulation Mode** (including 1 simulation Hot Folder rule). Continued high-volume physical dispatching unlocks via consumable impression top-up packs, a 7-day peak pass, or commercial Pro/Enterprise annual plans.</description>
+    <releaseNotes>https://github.com/zsqo/printsplitter-mcp/releases/tag/v1.8.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

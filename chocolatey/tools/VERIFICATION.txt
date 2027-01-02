@@ -1,0 +1,50 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+1. Official Release Artifacts & Download URLs
+   The installer downloaded by `tools\chocolateyinstall.ps1` is hosted directly on the
+   official PrintSplitter public GitHub Releases (`github.com/zsqo/printsplitter-mcp`):
+
+   - WiX v4 MSI Installer (x64, used by this Chocolatey package):
+     URL:        https://github.com/zsqo/printsplitter-mcp/releases/download/v1.8.0/PrintSplitter-1.8.0-win-x64.msi
+     SHA-256:    A9E08DB645F403D209ABDC4D22B93C68B003BDD29C83B6DCE86DDA69A9DEE7CF
+     ProductCode: {436E71A9-24D7-4C17-9C42-26F42EB290B2}
+     UpgradeCode: {2F7B293B-846C-4B62-A17D-9A76C9A3A664}
+
+   - Companion WiX Burn Setup Bundle (x64, published alongside the MSI in WinGet):
+     URL:        https://github.com/zsqo/printsplitter-mcp/releases/download/v1.8.0/PrintSplitter-Setup-1.8.0-win-x64.exe
+     SHA-256:    78330B6105A2A07449B5582F4B4D5A7B24AA7AF81CA1568DB1A10564DAE89C46
+     ProductCode: {8455A064-20F9-48B0-9833-134701A3B521}
+     UpgradeCode: {8991CC27-7DCF-48FC-86C0-A18F40866D95}
+
+2. Checksum & Certum Authenticode Code-Signing Verification
+   Download the MSI and verify both its SHA-256 digest and its RFC3161-timestamped
+   Certum Authenticode signature (`CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL`)
+   in PowerShell:
+
+   ```powershell
+   $msiUrl = 'https://github.com/zsqo/printsplitter-mcp/releases/download/v1.8.0/PrintSplitter-1.8.0-win-x64.msi'
+   $msiOut = Join-Path $env:TEMP 'PrintSplitter-1.8.0-win-x64.msi'
+   Invoke-WebRequest -Uri $msiUrl -OutFile $msiOut -UseBasicParsing
+
+   (Get-FileHash -LiteralPath $msiOut -Algorithm SHA256).Hash
+   # Expected: A9E08DB645F403D209ABDC4D22B93C68B003BDD29C83B6DCE86DDA69A9DEE7CF
+
+   $sig = Get-AuthenticodeSignature -LiteralPath $msiOut
+   $sig.Status
+   # Expected: Valid
+   $sig.SignerCertificate.Issuer
+   # Expected: CN=Certum Code Signing 2021 CA, O=Asseco Data Systems S.A., C=PL
+   ($null -ne $sig.TimeStamperCertificate)
+   # Expected: True
+   ```
+
+3. No-Restart Safety Policy
+   Both install and uninstall pass `MSIRESTARTMANAGERCONTROL=Disable REBOOT=ReallySuppress`
+   alongside `/qn /norestart` so Windows Restart Manager never interrupts active print
+   observation sessions or forces an unattended reboot.
+
+4. License Terms
+   Proprietary commercial/freemium software terms are published at:
+   https://printsplitter.com/en/terms.html
